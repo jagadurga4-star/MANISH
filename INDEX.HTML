@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biometric Attendance System</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.3/dist/face-api.js"></script>
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header class="header">
+    <h1>Biometric Attendance System</h1>
+    <p>Face Recognition Attendance</p>
+  </header>
+
+  <main class="container">
+
+    <section class="panel">
+      <h2>Camera</h2>
+
+      <div class="camera-box">
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <p id="modelStatus">Loading face recognition models...</p>
+      <p id="cameraStatus">Camera not started</p>
+
+      <div class="button-group">
+        <button id="startCamera">Start Camera</button>
+        <button id="stopCamera">Stop Camera</button>
+        <button id="switchCamera">Switch Camera</button>
+        <button id="pauseRecognition">Pause Recognition</button>
+      </div>
+    </section>
+
+    <section class="panel registration-panel">
+      <h2>Register Person</h2>
+
+      <input
+        type="text"
+        id="personName"
+        placeholder="Enter person's name"
+        autocomplete="off"
+      >
+
+      <button id="registerPerson">Register Face</button>
+
+      <p id="registerMessage"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Attendance Mode</h2>
+
+      <select id="attendanceMode">
+        <option value="Automatic">Automatic</option>
+        <option value="Manual">Manual</option>
+      </select>
+
+      <p id="recognitionStatus">
+        Recognition is paused until camera starts.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>Dashboard</h2>
+
+      <div class="stats">
+        <div>
+          <h3 id="totalPeople">0</h3>
+          <p>Registered People</p>
+        </div>
+
+        <div>
+          <h3 id="todayAttendance">0</h3>
+          <p>Today's Attendance</p>
+        </div>
+
+        <div>
+          <h3 id="totalAttendance">0</h3>
+          <p>Total Attendance Records</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel people-panel">
+      <h2>Registered People</h2>
+
+      <ul id="peopleList"></ul>
+
+      <button id="clearPeople">Clear All People</button>
+    </section>
+
+    <section class="panel">
+      <h2>Manual Attendance</h2>
+
+      <select id="manualPerson">
+        <option value="">Select a person</option>
+      </select>
+
+      <button id="markManual">Mark Attendance</button>
+
+      <p id="manualMessage"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Attendance Records</h2>
+
+      <input
+        type="text"
+        id="attendanceSearch"
+        placeholder="Search name"
+        autocomplete="off"
+      >
+
+      <label for="attendanceDate">Filter by date:</label>
+      <input type="date" id="attendanceDate">
+
+      <div class="button-group">
+        <button id="showAllAttendance">Show All</button>
+        <button id="exportCSV">Export CSV</button>
+        <button id="clearAttendance">Clear Attendance</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Method</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="attendanceTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Person-wise Attendance Summary</h2>
+
+      <ul id="personSummary"></ul>
+    </section>
+
+    <section class="panel">
+      <h2>Monthly Attendance Report</h2>
+
+      <label for="reportMonth">Select month:</label>
+      <input type="month" id="reportMonth">
+
+      <label for="workingDays">Total working days:</label>
+      <input
+        type="number"
+        id="workingDays"
+        min="1"
+        max="31"
+        value="22"
+      >
+
+      <div class="button-group">
+        <button id="generateReport">Generate Report</button>
+        <button id="exportMonthlyReport">Export Monthly Report</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Present Days</th>
+              <th>Working Days</th>
+              <th>Attendance %</th>
+            </tr>
+          </thead>
+
+          <tbody id="monthlyReportTable"></tbody>
+        </table>
+      </div>
+
+      <p id="monthlyReportMessage"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Backup &amp; Restore</h2>
+
+      <button id="downloadBackup">Download Backup</button>
+      <button id="chooseBackup">Restore Backup</button>
+
+      <input
+        type="file"
+        id="backupFile"
+        accept=".json,application/json"
+        hidden
+      >
+
+      <p id="backupMessage"></p>
+    </section>
+
+  </main>
+</body>
+</html>
